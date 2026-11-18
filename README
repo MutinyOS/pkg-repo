@@ -1,9 +1,0 @@
-the recipes. a recipe is a dir with three files, version, sources and depends,
-one value per line and nothing else. there is no logic in here, pkg reads it.
-every url is plain http on purpose, the wget in the image is static busybox
-with no tls and there is no openssl, so a url that answers 301 to https is out
-of reach for it. busybox.net and cdn.kernel.org both do that now, so busybox
-comes off the freebsd distcache mirror and the kernel off mirrors.edge.kernel.org,
-both checked over http with no redirect and both hashing the same as upstream.
-dash is fine, gondor still serves real http. the cost is that inside the image
-pkg can only install what some mirror still serves over plain http.
